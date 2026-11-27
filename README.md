@@ -6,11 +6,7 @@
 
 <p align="center">Run <b>Asphalt 7: Heat</b> for Windows 8 natively on Linux, with no virtual machine.</p>
 
-<p align="center">
-  <a href="media/demo.mp4"><img src="media/demo.jpg" alt="Launching Asphalt 7 and starting a race (click to watch)" width="720"></a>
-  <br>
-  <a href="media/demo.mp4">Watch the demo: launching the game and starting a race</a>
-</p>
+https://github.com/user-attachments/assets/db1d7012-cd12-4bc8-8015-156397a4e423
 
 Asphalt 7 was a Windows 8 Store app. It was pulled from the Store years ago, and the only copies left are the archived app packages kept by the
 community. On Windows it now takes a manual sideloading procedure to install. This project runs the same package on Linux instead, using
