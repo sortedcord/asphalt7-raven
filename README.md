@@ -39,17 +39,17 @@ See [docs/compatibility.md](docs/compatibility.md) for the details.
 
 ## Performance
 
-Tested at 1280x720 on a laptop with an Intel Core Ultra 5 225H, its integrated Intel Arc graphics and 16 GB of RAM, running Arch Linux
-with Mesa 26 and a Wayland desktop:
+Tested on a laptop with an Intel Core Ultra 5 225H, its integrated Intel Arc graphics, 16 GB of RAM and a 60 Hz screen, running Arch
+Linux with Mesa 26 and a Wayland desktop, with the game fullscreen at 1920x1200:
 
 | Scene | Frame rate |
 |---|---|
-| Menus | 37 fps, steady |
-| Racing | 37 fps, steady |
+| Racing | 55 to 62 fps |
+| Menus | Over 100 fps |
 | Loading screens | Short dips during loading |
 
-The frame rate held at about 37 fps in every scene, so the limit is probably the game's own rather than the hardware. Sound played
-without dropouts. More numbers and how they were measured are in
+The game limits itself to 40 fps on Windows PCs. The setup turns that limit off; `scripts/set-fps-limit.sh` sets it back to 40
+(`original`) or to any other number. Sound played without dropouts. More numbers and how they were measured are in
 [docs/performance.md](docs/performance.md).
 
 ## What you need

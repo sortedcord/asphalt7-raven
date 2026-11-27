@@ -60,4 +60,7 @@ done
 say "Adding the XInput stand-in"
 x86_64-w64-mingw32-gcc -shared -O2 -nostdlib -Wl,--entry,DllMain -o "$GAME_DIR/xinput1_4.dll" "$ROOT/shims/xinput1_4.c" -lkernel32
 
+# The game limits itself to 40 fps on Windows PCs; FPS_LIMIT in local.conf chooses otherwise (see scripts/set-fps-limit.sh).
+"$ROOT/scripts/set-fps-limit.sh"
+
 say "The game is ready in $GAME_DIR. Start it with scripts/play.sh"

@@ -8,20 +8,48 @@
 | Graphics | Intel Arc integrated graphics (Arrow Lake), Mesa 26.2 Vulkan driver |
 | Memory | 16 GB |
 | System | Arch Linux, kernel 7.3, Wayland compositor, PipeWire with the PulseAudio interface |
-| Game window | 1280x720 |
+| Screen | 1920x1200 at 60 Hz |
 
 ## Results
 
+With the game's frame rate limit off (the setup's default), fullscreen at 1920x1200:
+
 | Scene | Frame rate | Notes |
 |---|---|---|
-| Loading screens | 10 to 35 fps | Dips while data loads |
-| Menus | 37 fps | Steady |
-| Racing | 37 fps | Steady, also with traffic and effects |
+| Racing | 55 to 62 fps | Mostly 58 to 60 |
+| Menus | 130 to 300 fps | Drawn faster than the screen shows them |
+| Loading screens | Lower | Dips while data loads |
+
+With the limit as Gameloft shipped it (40 fps): 37 fps in every scene, in a 1280x720 window.
 
 Audio: 0 or 1 underrun per two-minute run, which is not audible.
 
-Every scene holds about 37 fps, so the limit appears to be the game's own frame pacing rather than the hardware or Raven. The CPU and GPU
-are not saturated while racing.
+## The frame rate limit
+
+The game reads a frame rate limit from its device profiles in `data/DeviceConfig/DeviceConfig.xml`. Every Windows PC profile (`win_1` to
+`win_5`) sets `use_fps_limit` to 40; phones and tablets get 30. The limiter sleeps for what is left of the frame in whole milliseconds,
+and the sleeps run a little long, which is why 40 shows as about 37.
+
+`scripts/set-fps-limit.sh` changes the value in the Windows profiles:
+
+```sh
+./scripts/set-fps-limit.sh off        # no limit (the default of the setup)
+./scripts/set-fps-limit.sh original   # 40 fps, as shipped
+./scripts/set-fps-limit.sh 60         # any other limit
+```
+
+`FPS_LIMIT` in `local.conf` chooses the value `scripts/prepare-game.sh` sets. Measured in races (40 in a 1280x720 window, off fullscreen
+at 1920x1200):
+
+| Limit | Racing |
+|---|---|
+| 40 (original) | 37 fps |
+| 60 | 48 to 54 fps |
+| Off | 55 to 62 fps |
+
+A limit of 60 gives less than no limit, because each sleep runs past its time. Without a limit, the menus are drawn far more often than
+a 60 Hz screen shows them, which costs power for nothing; a limit somewhat above the screen's rate could avoid that, but has not been
+measured. With the limit off, the game played at its normal speed, with normal sound.
 
 ## How it was measured
 
@@ -31,7 +59,7 @@ in `autotest/` drives the game from launch into a race and collects those number
 
 ## What changed the numbers
 
-These changes were each needed to reach a steady 37 fps:
+These changes were each needed to reach the game's own limit of 40 fps (37 measured):
 
 | Change | Before | After |
 |---|---|---|

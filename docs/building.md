@@ -20,6 +20,7 @@ RAVEN_DIR=/path/to/raven
 GAME_DIR=/path/to/game
 PREFIX_DIR=/path/to/prefix
 WORK_DIR=/path/to/work
+FPS_LIMIT=off        # the game's frame rate limit: off, original (40) or a number
 ```
 
 ## 1. Raven
@@ -77,6 +78,8 @@ Then do what the Windows installer and the Store would have done:
    `A7_W8_XAML.exe`.
 4. **Add `xinput1_4.dll`.** Raven has no XInput. Build the stand-in in `shims/xinput1_4.c`, which reports no controller:
    `x86_64-w64-mingw32-gcc -shared -O2 -nostdlib -Wl,--entry,DllMain -o game/xinput1_4.dll shims/xinput1_4.c -lkernel32`
+5. **Optionally, lift the frame rate limit.** `scripts/set-fps-limit.sh off` sets `use_fps_limit` to -1 in the `win_*` profiles of
+   `data/DeviceConfig/DeviceConfig.xml`. See [performance.md](performance.md).
 
 ## 3. Run
 

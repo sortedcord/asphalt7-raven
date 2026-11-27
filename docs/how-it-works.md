@@ -37,10 +37,16 @@ The patch in `patches/raven.patch` adds:
 - **Fixes in Raven's core** where the game behaved differently from Windows: timers, thread pools, the heap, COM apartments, audio and
   several missing functions. See [raven-changes.md](raven-changes.md).
 
-The game itself is not modified. The setup script only unpacks the package, fixes file names the way the Windows installer would, and
-adds the Visual C++ 2012 runtime the Store used to install as a dependency.
+The game's program is not modified. The setup script unpacks the package, fixes file names the way the Windows installer would, adds
+the Visual C++ 2012 runtime the Store used to install as a dependency, and turns off the game's 40 fps limit in its data (see
+[performance.md](performance.md)).
 
 ## Why not Wine
 
-Wine runs Windows desktop programs well, but it does not implement the Windows Runtime XAML framework either, and the game stops at the
-same point. Raven was chosen because it already had a Windows Runtime base to build on and a fast path for Direct3D 11 through DXVK.
+Wine runs Windows desktop programs well, but it does not implement the Windows Runtime XAML framework, so the game would stop at its
+first step there too. The experimental [wine-uwp](https://github.com/Rosentti/wine-uwp) fork, which adds Windows Runtime classes for
+Store games, lists XAML as missing as well.
+
+Raven was chosen because it already had the groundwork for Store apps (Windows Runtime class activation, strings and a compositor that
+can show a swap chain in a window), so the missing XAML layer could be built on it. Speed was not the reason: Wine and Raven both draw
+Direct3D 11 through DXVK. The XAML work could in principle be ported to Wine.

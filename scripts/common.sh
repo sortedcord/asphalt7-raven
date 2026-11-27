@@ -5,6 +5,8 @@ RAVEN_DIR=${RAVEN_DIR:-$ROOT/raven}
 GAME_DIR=${GAME_DIR:-$ROOT/game}
 PREFIX_DIR=${PREFIX_DIR:-$ROOT/prefix}
 WORK_DIR=${WORK_DIR:-$ROOT/work}
+# The game's frame rate limit: off, original (40) or a number (see scripts/set-fps-limit.sh).
+FPS_LIMIT=${FPS_LIMIT:-off}
 # The Raven commit the patch applies to.
 RAVEN_REPOSITORY=https://github.com/mirkobrombin/raven
 RAVEN_COMMIT=b672366d9df58765c86f7ca10c7253fa062b7755
