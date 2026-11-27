@@ -1,0 +1,12 @@
+# Autoplay script: from launch into the tutorial race (Hawaii), then 40 s of driving.
+# Times are seconds since the first frame; clicks are in 1280x720 window coordinates.
+25 click 640 650
+33 click 645 410
+38 click 840 515
+50 click 1120 675
+58 click 1120 675
+66 click 1120 675
+80 shot race1
+100 shot race2
+120 shot race3
+121 quit

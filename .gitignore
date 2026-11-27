@@ -1,0 +1,8 @@
+raven
+game
+prefix
+prefix.*
+work/
+local.conf
+autotest/*.log
+autotest/*.bmp
