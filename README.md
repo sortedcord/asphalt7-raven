@@ -87,6 +87,8 @@ If a step fails, [docs/building.md](docs/building.md) has the same steps done by
 The game accelerates by itself. Steer with the Left and Right arrow keys, or A and D. The in-game tutorial shows the other keys. Menus
 work with the mouse.
 
+For fullscreen, use your desktop's fullscreen shortcut on the game window.
+
 ## Documentation
 
 - [How it works](docs/how-it-works.md)

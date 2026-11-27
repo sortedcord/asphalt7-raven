@@ -12,6 +12,8 @@ been tried. The x86 package would need Raven's 32-bit components and has not bee
 - Music and sound effects
 - Saving: the profile and settings are written to the prefix and loaded on the next start
 - The full version: the store licence reports the game and all in-app products as owned
+- Fullscreen: use your desktop's fullscreen shortcut. The game redraws at the screen's size, and the window frame is removed while the
+  window covers the screen
 
 ## Partly works
 
@@ -32,6 +34,6 @@ been tried. The x86 package would need Raven's 32-bit components and has not bee
 ## Not tested
 
 - Other tracks and long career sessions
-- Window resizing and fullscreen
+- Resizing the window by hand to sizes other than fullscreen
 - Other GPUs and drivers (only Intel integrated graphics with Mesa)
 - X11 desktops (Raven's X11 backend is experimental)

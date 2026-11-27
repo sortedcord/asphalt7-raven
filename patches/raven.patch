@@ -74,6 +74,25 @@ index 276aa3c..46774d0 100644
  	raven_prelude_slist_depth_end[], raven_prelude_point_in_rect[], raven_prelude_point_in_rect_end[], raven_prelude_guid_text[],
  	raven_prelude_guid_text_end[], raven_prelude_rect_in_region[], raven_prelude_rect_in_region_end[], raven_prelude_point_in_region[],
  	raven_prelude_point_in_region_end[], raven_prelude_region_box[], raven_prelude_region_box_end[], raven_prelude_quiet_peek[],
+diff --git a/native/desktop/windows.cpp b/native/desktop/windows.cpp
+index c6a3080..66bbf3e 100644
+--- a/native/desktop/windows.cpp
++++ b/native/desktop/windows.cpp
+@@ -961,8 +961,12 @@ void NativeWindows::release_surface(uint64_t handle)
+ 		drop(drop,handle);
+ 		window=objects.window(handle);
+ 	}
+-	if (focus==handle) focus=0;
+-	if (active==handle) active=0;
++	// A resize gives the window a new surface, but it is the same window: it keeps the keyboard and stays active. The compositor sends
++	// no new focus to a host window it already focused, so a window losing them here would hear no keys after it is resized.
++	if (!resizing) {
++		if (focus==handle) focus=0;
++		if (active==handle) active=0;
++	}
+ 	// A resize keeps the host window: the next frame has the new size.
+ 	if (!window->parent && window->bitmap && presentation.remove && !keep_host_window) remove_host_window(handle);
+ 	const auto bitmap=window->bitmap,dc=window->dc;
 diff --git a/native/guest/raven-composition/composition.c b/native/guest/raven-composition/composition.c
 index 16a360b..c946e5a 100644
 --- a/native/guest/raven-composition/composition.c
@@ -2692,10 +2711,10 @@ index 0000000..77a8199
 +	{NULL, -1}};
 diff --git a/native/guest/raven-xaml/elements.c b/native/guest/raven-xaml/elements.c
 new file mode 100644
-index 0000000..a43c897
+index 0000000..4787178
 --- /dev/null
 +++ b/native/guest/raven-xaml/elements.c
-@@ -0,0 +1,2524 @@
+@@ -0,0 +1,2546 @@
 +/* SPDX-License-Identifier: MIT
 + * See LICENSES/MIT.txt.
 + */
@@ -2929,7 +2948,7 @@ index 0000000..a43c897
 +	HWND hwnd;
 +	struct element *content;
 +	float width, height;
-+	BOOL visible, activated;
++	BOOL visible, activated, borderless;
 +	struct event activated_event, closed, size_changed, visibility_changed; /* Window */
 +	struct event core_activated, core_closed, core_size_changed, core_visibility_changed, key_down, key_up, character_received,
 +		pointer_pressed, pointer_moved, pointer_released, pointer_wheel, pointer_entered, pointer_exited, pointer_capture_lost;
@@ -4470,6 +4489,28 @@ index 0000000..a43c897
 +	if (!self || self->hwnd != hwnd)
 +		return DefWindowProcW(hwnd, message, wparam, lparam);
 +	switch (message) {
++	case WM_NCCALCSIZE:
++		/* Without a frame the client area is the whole window. */
++		if (self->borderless)
++			return 0;
++		break;
++	case WM_WINDOWPOSCHANGED: {
++		/* A window the compositor made fullscreen covers its monitor: it loses its frame then, and gets it back when it is made
++		 * smaller, so the game fills the screen. Windows 8 showed Store apps without a frame at all. */
++		MONITORINFO monitor = {sizeof(monitor)};
++		RECT outer;
++		BOOL covers;
++		if (GetWindowRect(hwnd, &outer) && GetMonitorInfoW(MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST), &monitor)) {
++			covers = outer.right - outer.left >= monitor.rcMonitor.right - monitor.rcMonitor.left &&
++				outer.bottom - outer.top >= monitor.rcMonitor.bottom - monitor.rcMonitor.top;
++			if (covers != self->borderless) {
++				self->borderless = covers;
++				xaml_trace(covers ? "window: fullscreen, without a frame" : "window: framed again", "");
++				SetWindowPos(hwnd, NULL, 0, 0, 0, 0, SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
++			}
++		}
++		break;
++	}
 +	case WM_SIZE:
 +		if (LOWORD(lparam) && HIWORD(lparam) && (LOWORD(lparam) != (UINT)self->width || HIWORD(lparam) != (UINT)self->height)) {
 +			struct args_object *args;

@@ -8,7 +8,7 @@ All changes are in `patches/raven.patch`, made against Raven commit `b672366d9df
 | File | Contents |
 |---|---|
 | `xaml.c` | `Windows.UI.Xaml.Application` (composable, with `Start`, `OnLaunched`, `LoadComponent`), `Windows.ApplicationModel.Package`, `Windows.Storage.ApplicationData`, activation arguments, class lookup |
-| `elements.c` | `Window`, `CoreWindow`, `CoreDispatcher`, `CoreApplication`, `CoreCursor`, `CompositionTarget`, `Page` and the elements a page's markup creates (`Grid`, `TextBox`, `PasswordBox`, `Button`, `SwapChainBackgroundPanel`), keyboard and pointer events, the message loop, the autoplay test driver |
+| `elements.c` | `Window`, `CoreWindow`, `CoreDispatcher`, `CoreApplication`, `CoreCursor`, `CompositionTarget`, `Page` and the elements a page's markup creates (`Grid`, `TextBox`, `PasswordBox`, `Button`, `SwapChainBackgroundPanel`), keyboard and pointer events, the message loop, fullscreen without a frame, the autoplay test driver |
 | `present.c` | Shows a swap chain in the window through `Windows.UI.Composition` |
 | `services.c` and `services_*.inc` | System classes outside XAML: store licence (`CurrentApp`), display properties, keyboard and pointer devices, accelerometer, display request, thread pool, globalization, cryptography, device information, notifications, background tasks, settings pane, input pane, application view, resource loader, media device, launcher, `HostName`, `StreamSocket`, `StreamSocketListener`, `DatagramSocket`, `DataReader`, `DataWriter`, `MessageDialog`, `UICommand`, `PropertyValue`, `PropertySet`, application settings with persistence |
 | `auto.c`, `auto_generated.c` | Null objects for the classes of managed (.NET) components in a package |
@@ -28,6 +28,7 @@ Raven's trace. `tools/gen_auto.py` generates the null objects. Both read `Window
 | COM apartments | `native/guest/raven-shell/com.c` | A call into a single-threaded apartment's context from another thread runs on that apartment's thread, as COM does. The Concurrency Runtime relies on this to resume tasks on the UI thread |
 | COM | `native/guest/raven-shell/shell.c` | `CoCreateInstanceFromApp` |
 | Error reporting | `native/nt/platform_api.cpp` | `RoOriginateError`, `RoCaptureErrorContext`, `GetRestrictedErrorInfo` and related functions |
+| Window focus | `native/desktop/windows.cpp` | A window keeps the keyboard focus when it is resized. Before, a window made fullscreen by the compositor heard no more keys |
 | Timers | `native/nt/thread_api.cpp` | Timer-queue callbacks run on pooled threads instead of a new thread each. `WT_EXECUTEINTIMERTHREAD` callbacks run one at a time on one thread, as on Windows |
 | Heap | `native/guest/raven-rtl/heap.c` | Large-block threshold matches Windows, freed blocks are reused oldest first, and free lists damaged by writes to freed memory are dropped instead of followed |
 | Thread pool | `native/guest/raven-rtl/kernel.c` | The pool worker runs timer callbacks |
