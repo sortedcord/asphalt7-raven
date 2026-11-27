@@ -38,7 +38,7 @@ The patch in `patches/raven.patch` adds:
   several missing functions. See [raven-changes.md](raven-changes.md).
 
 The game's program is not modified. The setup script unpacks the package, fixes file names the way the Windows installer would, adds
-the Visual C++ 2012 runtime the Store used to install as a dependency, and turns off the game's 40 fps limit in its data (see
+the Visual C++ 2012 runtime the Store used to install as a dependency, and raises the game's 40 fps limit in its data (see
 [performance.md](performance.md)).
 
 ## Why not Wine

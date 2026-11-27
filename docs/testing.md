@@ -48,6 +48,7 @@ programs run under Raven. See the `run.sh` and `README.md` in each folder. They 
 |---|---|
 | `RAVEN_TRACE_DWRITE=1` | Messages of Raven's guest components, including `xaml:` lines: frame rate, missing methods, crashes in the game's code |
 | `RAVEN_TRACE_AUDIO=1` | Audio underruns |
+| `RAVEN_TRACE_GAMEPAD=1` | Each game controller found, with its button layout and whether it can rumble |
 | `RAVEN_BACKTRACE=1` | A backtrace for a crash |
 | `RAVEN_PROFILE=10` | Every 10 seconds, the Windows calls that took the most time |
 | `RAVEN_TRACE_FAIL=1` | Every call that failed (slow) |

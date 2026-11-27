@@ -12,6 +12,8 @@ been tried. The x86 package would need Raven's 32-bit components and has not bee
 - Music and sound effects
 - Saving: the profile and settings are written to the prefix and loaded on the next start
 - The full version: the store licence reports the game and all in-app products as owned
+- Game controllers: XInput, with rumble. Tested with an Xbox Wireless Controller over Bluetooth; the menu cursor, buttons and steering
+  work. Up to four controllers are read, connected before or while the game runs
 - Fullscreen: use your desktop's fullscreen shortcut. The game redraws at the screen's size, and the window frame is removed while the
   window covers the screen
 
@@ -29,7 +31,6 @@ been tried. The x86 package would need Raven's 32-bit components and has not bee
   have been shut down. The game treats them as offline.
 - **Live tiles, toasts and background tasks.** Accepted and ignored.
 - **Popups** (`MessageDialog`) use a plain message box and show stock button labels.
-- **Game controllers.** XInput is a stand-in that reports no controller.
 
 ## Not tested
 

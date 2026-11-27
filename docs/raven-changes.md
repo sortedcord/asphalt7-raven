@@ -32,6 +32,7 @@ Raven's trace. `tools/gen_auto.py` generates the null objects. Both read `Window
 | Timers | `native/nt/thread_api.cpp` | Timer-queue callbacks run on pooled threads instead of a new thread each. `WT_EXECUTEINTIMERTHREAD` callbacks run one at a time on one thread, as on Windows |
 | Heap | `native/guest/raven-rtl/heap.c` | Large-block threshold matches Windows, freed blocks are reused oldest first, and free lists damaged by writes to freed memory are dropped instead of followed |
 | Thread pool | `native/guest/raven-rtl/kernel.c` | The pool worker runs timer callbacks |
+| Game controllers | `native/nt/gamepad_service.cpp`, `native/nt/system_exports.inc`, `native/nt/system_arguments.inc`, `scripts/generate-system-exports.py` | Two new calls of `ravenhost.dll`: `RavenGamepadState` reads a controller from the kernel's event devices (`/dev/input/event*`) as an XInput state, and `RavenGamepadRumble` drives its motors. Both the standard Linux button layout and the one of Xbox controllers on Bluetooth with their first firmware are read. `RAVEN_TRACE_GAMEPAD` names each controller found. The project's `shims/xinput1_4.c` is the XInput on top |
 | Audio | `native/guest/raven-media/mmdevapi.c` | `ActivateAudioInterfaceAsync`. The stream padding no longer counts what the sound server already holds, which removed constant underruns. Stream memory comes from a private heap |
 | Audio | `native/nt/audio_engine.cpp` | Optional underrun tracing (`RAVEN_TRACE_AUDIO`) |
 | Media Foundation | `native/guest/raven-media/mfplat.c` | `MFCreateAttributes` |

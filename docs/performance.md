@@ -12,13 +12,13 @@
 
 ## Results
 
-With the game's frame rate limit off (the setup's default), fullscreen at 1920x1200:
+Fullscreen at 1920x1200:
 
-| Scene | Frame rate | Notes |
-|---|---|---|
-| Racing | 55 to 62 fps | Mostly 58 to 60 |
-| Menus | 130 to 300 fps | Drawn faster than the screen shows them |
-| Loading screens | Lower | Dips while data loads |
+| Scene | Limit 67 (the setup's default) | Limit 60 | No limit |
+|---|---|---|---|
+| Racing | Not measured | About 57 fps | 55 to 62 fps, mostly 58 to 60 |
+| Menus | About 64 fps | About 57 fps | 130 to 600 fps |
+| Loading screens | Dips while data loads | | |
 
 With the limit as Gameloft shipped it (40 fps): 37 fps in every scene, in a 1280x720 window.
 
@@ -33,9 +33,10 @@ and the sleeps run a little long, which is why 40 shows as about 37.
 `scripts/set-fps-limit.sh` changes the value in the Windows profiles:
 
 ```sh
-./scripts/set-fps-limit.sh off        # no limit (the default of the setup)
-./scripts/set-fps-limit.sh original   # 40 fps, as shipped
+./scripts/set-fps-limit.sh            # 67, the default of the setup (or FPS_LIMIT from local.conf)
 ./scripts/set-fps-limit.sh 60         # any other limit
+./scripts/set-fps-limit.sh off        # no limit
+./scripts/set-fps-limit.sh original   # 40 fps, as shipped
 ```
 
 `FPS_LIMIT` in `local.conf` chooses the value `scripts/prepare-game.sh` sets. Measured in races (40 in a 1280x720 window, off fullscreen
@@ -47,9 +48,12 @@ at 1920x1200):
 | 60 | 48 to 54 fps |
 | Off | 55 to 62 fps |
 
-A limit of 60 gives less than no limit, because each sleep runs past its time. Without a limit, the menus are drawn far more often than
-a 60 Hz screen shows them, which costs power for nothing; a limit somewhat above the screen's rate could avoid that, but has not been
-measured. With the limit off, the game played at its normal speed, with normal sound.
+The limiter sleeps whole milliseconds (1000 / 67 is 14), and the sleeps run past their time, so a limit shows as a few frames per second
+less: 67 holds about 64 fps.
+
+The default is a limit rather than none because of the menus. Without a limit they are drawn hundreds of times a second, far more
+often than a screen shows them, which costs power for nothing; and the controller's cursor in the menus moves a fixed step each frame,
+so it becomes far too fast to use. With 67, the cursor's speed is fine. Races play at their normal speed with any of these limits.
 
 ## How it was measured
 

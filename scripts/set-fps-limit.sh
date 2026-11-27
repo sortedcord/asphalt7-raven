@@ -1,13 +1,14 @@
 #!/bin/sh
 # Sets the game's frame rate limit.
-# Usage: scripts/set-fps-limit.sh [off | original | FRAMES_PER_SECOND]
-#   off       no limit (the default): about 60 fps in races on the test laptop
+# Usage: scripts/set-fps-limit.sh [FRAMES_PER_SECOND | off | original]
+#   a number  that many frames per second at most; the default is FPS_LIMIT from local.conf, or 67
+#   off       no limit: races are fastest, but menus run at hundreds of frames per second and the controller's cursor, which moves a step
+#             each frame, becomes far too fast
 #   original  40 fps, as Gameloft shipped the game for Windows PCs
-#   a number  that many frames per second at most
 # The limit is in the game's device profiles (data/DeviceConfig/DeviceConfig.xml), one for each class of Windows PC (win_1 to win_5).
 set -eu
 . "$(dirname -- "$0")/common.sh"
-setting=${1:-${FPS_LIMIT:-off}}
+setting=${1:-${FPS_LIMIT:-67}}
 case $setting in
 	off) value=-1 ;;
 	original) value=40 ;;

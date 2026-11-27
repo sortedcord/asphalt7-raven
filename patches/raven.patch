@@ -1,7 +1,16 @@
 diff --git a/native/CMakeLists.txt b/native/CMakeLists.txt
-index c3f2b44..e2a0eef 100644
+index c3f2b44..5bcd2a7 100644
 --- a/native/CMakeLists.txt
 +++ b/native/CMakeLists.txt
+@@ -103,7 +103,7 @@ if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|amd64|AMD64)$")
+     target_compile_options(raven-bootstrap PRIVATE -fno-sanitize=all)
+     target_link_options(raven-bootstrap PRIVATE -fno-sanitize=all -nostdlib -static
+         -Wl,-no-pie,-Ttext-segment=0x700000000000,-e,_start,--build-id=none)
+-    add_library(raven_cpu STATIC cpu/native_cpu.cpp cpu/gates.S cpu/preludes.S cpu/agent.S cpu/agent_tasks.cpp nt/normalization.cpp nt/environment.cpp nt/system.cpp nt/firmware.cpp nt/interfaces.cpp nt/providers.cpp nt/audio_engine.cpp nt/audio_service.cpp nt/warm_host.cpp nt/warm_client.cpp nt/event_pulse.cpp nt/api.cpp nt/unwind.cpp nt/seh.cpp nt/apiset.cpp nt/system_exports.cpp nt/text.cpp nt/paths.cpp nt/file_api.cpp nt/ansi_api.cpp nt/shlwapi_api.cpp nt/registry_api.cpp nt/shell_api.cpp nt/platform_api.cpp nt/hash.cpp nt/version_api.cpp nt/system_api.cpp nt/process_api.cpp nt/actctx.cpp nt/security_api.cpp nt/access_token.cpp nt/event.cpp nt/guest_events.cpp nt/mutex.cpp nt/child_api.cpp nt/child_process.cpp nt/winsock_api.cpp nt/host_api.cpp nt/pipe.cpp nt/job_api.cpp nt/wave_api.cpp nt/mmio_api.cpp nt/inherit.cpp nt/handle_channel.cpp nt/elevation.cpp nt/snapshot.cpp nt/apps.cpp nt/sandbox.cpp nt/sandbox_api.cpp nt/confine.cpp nt/restart.cpp nt/service_api.cpp nt/crypt32_api.cpp nt/bcrypt_api.cpp nt/authenticode.cpp nt/process_info_api.cpp nt/font_service.cpp nt/shader_service.cpp nt/canvas_service.cpp nt/sync_api.cpp nt/threads.cpp nt/thread_api.cpp nt/text_api.cpp nt/console.cpp nt/console_api.cpp nt/memory_api.cpp nt/guest_allocator.cpp nt/unload_trace.cpp nt/module_api.cpp nt/loader.cpp nt/tls.cpp nt/exceptions.cpp nt/resources.cpp nt/memory.cpp nt/objects.cpp nt/object_api.cpp nt/heap.cpp desktop/objects.cpp desktop/nonclient.cpp desktop/api.cpp desktop/surface.cpp desktop/windows.cpp desktop/system.cpp desktop/user_api.cpp desktop/window_manager.cpp desktop/window_ansi.cpp desktop/menu_manager.cpp desktop/shared_pixels.cpp desktop/foreign_surface.cpp desktop/user_ext.cpp desktop/scrollbar.cpp desktop/window_long.cpp desktop/child_frame.cpp desktop/gdi.cpp desktop/gdi_api.cpp desktop/gdi_text.cpp desktop/theme.cpp nt/alpc_api.cpp)
++    add_library(raven_cpu STATIC cpu/native_cpu.cpp cpu/gates.S cpu/preludes.S cpu/agent.S cpu/agent_tasks.cpp nt/normalization.cpp nt/environment.cpp nt/system.cpp nt/firmware.cpp nt/interfaces.cpp nt/providers.cpp nt/audio_engine.cpp nt/audio_service.cpp nt/gamepad_service.cpp nt/warm_host.cpp nt/warm_client.cpp nt/event_pulse.cpp nt/api.cpp nt/unwind.cpp nt/seh.cpp nt/apiset.cpp nt/system_exports.cpp nt/text.cpp nt/paths.cpp nt/file_api.cpp nt/ansi_api.cpp nt/shlwapi_api.cpp nt/registry_api.cpp nt/shell_api.cpp nt/platform_api.cpp nt/hash.cpp nt/version_api.cpp nt/system_api.cpp nt/process_api.cpp nt/actctx.cpp nt/security_api.cpp nt/access_token.cpp nt/event.cpp nt/guest_events.cpp nt/mutex.cpp nt/child_api.cpp nt/child_process.cpp nt/winsock_api.cpp nt/host_api.cpp nt/pipe.cpp nt/job_api.cpp nt/wave_api.cpp nt/mmio_api.cpp nt/inherit.cpp nt/handle_channel.cpp nt/elevation.cpp nt/snapshot.cpp nt/apps.cpp nt/sandbox.cpp nt/sandbox_api.cpp nt/confine.cpp nt/restart.cpp nt/service_api.cpp nt/crypt32_api.cpp nt/bcrypt_api.cpp nt/authenticode.cpp nt/process_info_api.cpp nt/font_service.cpp nt/shader_service.cpp nt/canvas_service.cpp nt/sync_api.cpp nt/threads.cpp nt/thread_api.cpp nt/text_api.cpp nt/console.cpp nt/console_api.cpp nt/memory_api.cpp nt/guest_allocator.cpp nt/unload_trace.cpp nt/module_api.cpp nt/loader.cpp nt/tls.cpp nt/exceptions.cpp nt/resources.cpp nt/memory.cpp nt/objects.cpp nt/object_api.cpp nt/heap.cpp desktop/objects.cpp desktop/nonclient.cpp desktop/api.cpp desktop/surface.cpp desktop/windows.cpp desktop/system.cpp desktop/user_api.cpp desktop/window_manager.cpp desktop/window_ansi.cpp desktop/menu_manager.cpp desktop/shared_pixels.cpp desktop/foreign_surface.cpp desktop/user_ext.cpp desktop/scrollbar.cpp desktop/window_long.cpp desktop/child_frame.cpp desktop/gdi.cpp desktop/gdi_api.cpp desktop/gdi_text.cpp desktop/theme.cpp nt/alpc_api.cpp)
+     target_sources(raven_cpu PRIVATE nt/msix.cpp)
+     target_include_directories(raven_cpu PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+     set(NLS_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/upstream/windows-codepages)
 @@ -5718,6 +5718,20 @@ if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|amd64|AMD64)$")
                          set_tests_properties(native_restart_manager_x${width} PROPERTIES TIMEOUT 20 PASS_REGULAR_EXPRESSION "Native entry returned 0 ")
                      endif()
@@ -12817,6 +12826,370 @@ index b24b2e5..1392217 100644
  			// Four periods ahead of the speaker, asked for a period at a time; playback starts, and resumes after running dry, as soon as
  			// a frame is there, so the last short piece of a sound is not held back waiting for more.
  			const pa_buffer_attr attributes{UINT32_MAX, period * 4, format.block, period, UINT32_MAX};
+diff --git a/native/nt/gamepad_service.cpp b/native/nt/gamepad_service.cpp
+new file mode 100644
+index 0000000..3b1547b
+--- /dev/null
++++ b/native/nt/gamepad_service.cpp
+@@ -0,0 +1,346 @@
++#include "kernel_context.h"
++
++#include <algorithm>
++#include <array>
++#include <cerrno>
++#include <chrono>
++#include <cstdint>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <fcntl.h>
++#include <linux/input.h>
++#include <mutex>
++#include <string>
++#include <sys/ioctl.h>
++#include <sys/stat.h>
++#include <unistd.h>
++
++namespace raven {
++
++namespace {
++
++// The buttons of XINPUT_GAMEPAD.
++constexpr uint16_t pad_up = 0x0001, pad_down = 0x0002, pad_left = 0x0004, pad_right = 0x0008, pad_start = 0x0010, pad_back = 0x0020,
++	pad_left_thumb = 0x0040, pad_right_thumb = 0x0080, pad_left_shoulder = 0x0100, pad_right_shoulder = 0x0200, pad_guide = 0x0400,
++	pad_a = 0x1000, pad_b = 0x2000, pad_x = 0x4000, pad_y = 0x8000;
++constexpr uint32_t error_not_connected = 1167;
++constexpr size_t slots = 4;
++
++bool has_bit(const uint8_t *bits, unsigned bit) { return (bits[bit / 8] >> (bit % 8)) & 1; }
++
++// A game controller read through the kernel's event interface: its state as XInput reports it, kept current from the events read at each
++// call. Two layouts of buttons exist: the standard one of the Linux gamepad drivers (xpad, xpadneo, hid-playstation and the like), and the
++// one of Xbox controllers connected by Bluetooth with their first firmware, whose buttons follow one another from BTN_A to BTN_TR2.
++struct Pad {
++	int fd = -1;
++	dev_t device = 0;
++	bool consecutive = false, rumble = false;
++	int effect = -1;
++	uint16_t strong = 0, weak = 0;
++	std::array<input_absinfo, ABS_CNT> ranges{};
++	std::array<bool, ABS_CNT> axes{};
++	uint32_t packet = 0;
++	uint16_t buttons = 0;
++	uint8_t left_trigger = 0, right_trigger = 0;
++	int16_t thumbs[4]{};
++	int hat_x = 0, hat_y = 0;
++	bool dpad[4]{};
++
++	void close_device()
++	{
++		if (fd >= 0)
++			::close(fd);
++		*this = Pad{};
++	}
++	int16_t stick(unsigned axis, int value, bool inverted) const
++	{
++		const auto &range = ranges[axis];
++		if (range.maximum <= range.minimum)
++			return 0;
++		const double unit = (double(value) - range.minimum) / (double(range.maximum) - range.minimum) * 2.0 - 1.0;
++		const double scaled = std::clamp(inverted ? -unit : unit, -1.0, 1.0);
++		return int16_t(std::clamp(long(scaled * 32767.5 - 0.5), -32768L, 32767L));
++	}
++	uint8_t trigger(unsigned axis, int value) const
++	{
++		const auto &range = ranges[axis];
++		if (range.maximum <= range.minimum)
++			return 0;
++		return uint8_t(std::clamp(long((double(value) - range.minimum) * 255.0 / (double(range.maximum) - range.minimum) + 0.5), 0L, 255L));
++	}
++	uint16_t button_of(unsigned code) const
++	{
++		if (consecutive) {
++			switch (code) {
++			case BTN_A: return pad_a;
++			case BTN_B: return pad_b;
++			case BTN_C: return pad_x;
++			case BTN_X: return pad_y;
++			case BTN_Y: return pad_left_shoulder;
++			case BTN_Z: return pad_right_shoulder;
++			case BTN_TL: return pad_back;
++			case BTN_TR: return pad_start;
++			case BTN_TL2: return pad_left_thumb;
++			case BTN_TR2: return pad_right_thumb;
++			case KEY_MENU: case KEY_HOMEPAGE: case BTN_MODE: return pad_guide;
++			}
++			return 0;
++		}
++		switch (code) {
++		case BTN_SOUTH: return pad_a;
++		case BTN_EAST: return pad_b;
++		case BTN_NORTH: return pad_x;
++		case BTN_WEST: return pad_y;
++		case BTN_TL: return pad_left_shoulder;
++		case BTN_TR: return pad_right_shoulder;
++		case BTN_SELECT: return pad_back;
++		case BTN_START: return pad_start;
++		case BTN_MODE: case KEY_HOMEPAGE: return pad_guide;
++		case BTN_THUMBL: return pad_left_thumb;
++		case BTN_THUMBR: return pad_right_thumb;
++		}
++		return 0;
++	}
++	void key(unsigned code, bool down)
++	{
++		if (code >= BTN_DPAD_UP && code <= BTN_DPAD_RIGHT) {
++			dpad[code - BTN_DPAD_UP] = down;
++			return;
++		}
++		// Controllers without analog triggers press them as buttons.
++		if (!consecutive && (code == BTN_TL2 || code == BTN_TR2)) {
++			const unsigned axis = code == BTN_TL2 ? ABS_Z : ABS_RZ;
++			if (!axes[axis] && !axes[code == BTN_TL2 ? ABS_BRAKE : ABS_GAS])
++				(code == BTN_TL2 ? left_trigger : right_trigger) = down ? 255 : 0;
++			return;
++		}
++		const uint16_t bit = button_of(code);
++		buttons = down ? uint16_t(buttons | bit) : uint16_t(buttons & ~bit);
++	}
++	void axis(unsigned code, int value)
++	{
++		switch (code) {
++		case ABS_X: thumbs[0] = stick(code, value, false); break;
++		case ABS_Y: thumbs[1] = stick(code, value, true); break;
++		case ABS_RX: thumbs[2] = stick(code, value, false); break;
++		case ABS_RY: thumbs[3] = stick(code, value, true); break;
++		case ABS_Z: case ABS_BRAKE: left_trigger = trigger(code, value); break;
++		case ABS_RZ: case ABS_GAS: right_trigger = trigger(code, value); break;
++		case ABS_HAT0X: hat_x = value; break;
++		case ABS_HAT0Y: hat_y = value; break;
++		}
++	}
++	uint16_t all_buttons() const
++	{
++		uint16_t result = buttons;
++		if (hat_y < 0 || dpad[0]) result |= pad_up;
++		if (hat_y > 0 || dpad[1]) result |= pad_down;
++		if (hat_x < 0 || dpad[2]) result |= pad_left;
++		if (hat_x > 0 || dpad[3]) result |= pad_right;
++		return result;
++	}
++	// Reads what happened since the last call. False when the controller is gone.
++	bool update()
++	{
++		input_event events[64];
++		bool changed = false;
++		for (;;) {
++			const ssize_t got = ::read(fd, events, sizeof(events));
++			if (got < 0)
++				return errno == EAGAIN || errno == EINTR;
++			if (got == 0)
++				return false;
++			for (size_t index = 0; index < size_t(got) / sizeof(input_event); ++index) {
++				const auto &event = events[index];
++				if (event.type == EV_KEY && event.value != 2) {
++					key(event.code, event.value != 0);
++					changed = true;
++				} else if (event.type == EV_ABS && event.code < ABS_CNT) {
++					axis(event.code, event.value);
++					changed = true;
++				} else if (event.type == EV_SYN && event.code == SYN_DROPPED) {
++					resync();
++					changed = true;
++				}
++			}
++			if (changed)
++				++packet;
++			changed = false;
++		}
++	}
++	// The whole state again, after the kernel dropped events or when the controller is opened.
++	void resync()
++	{
++		uint8_t keys[KEY_MAX / 8 + 1]{};
++		ioctl(fd, EVIOCGKEY(sizeof(keys)), keys);
++		buttons = 0;
++		std::fill(std::begin(dpad), std::end(dpad), false);
++		if (!axes[ABS_Z] && !axes[ABS_BRAKE])
++			left_trigger = 0;
++		if (!axes[ABS_RZ] && !axes[ABS_GAS])
++			right_trigger = 0;
++		for (unsigned code = 0; code <= KEY_MAX; ++code)
++			if (has_bit(keys, code))
++				key(code, true);
++		for (unsigned code = 0; code < ABS_CNT; ++code)
++			if (axes[code] && ioctl(fd, EVIOCGABS(code), &ranges[code]) == 0)
++				axis(code, ranges[code].value);
++	}
++	bool open_device(const std::string &path, const struct stat &info)
++	{
++		fd = ::open(path.c_str(), O_RDWR | O_NONBLOCK | O_CLOEXEC);
++		if (fd < 0)
++			fd = ::open(path.c_str(), O_RDONLY | O_NONBLOCK | O_CLOEXEC);
++		if (fd < 0)
++			return false;
++		uint8_t keys[KEY_MAX / 8 + 1]{}, absolute[ABS_MAX / 8 + 1]{}, feedback[FF_MAX / 8 + 1]{};
++		if (ioctl(fd, EVIOCGBIT(EV_KEY, sizeof(keys)), keys) < 0 || ioctl(fd, EVIOCGBIT(EV_ABS, sizeof(absolute)), absolute) < 0 ||
++			!has_bit(keys, BTN_SOUTH) || !has_bit(absolute, ABS_X) || !has_bit(absolute, ABS_Y)) {
++			close_device();
++			return false;
++		}
++		device = info.st_rdev;
++		for (unsigned code = 0; code < ABS_CNT; ++code)
++			axes[code] = has_bit(absolute, code);
++		consecutive = has_bit(keys, BTN_C) && has_bit(keys, BTN_Z) && !has_bit(keys, BTN_SELECT) && !has_bit(keys, BTN_START);
++		rumble = ioctl(fd, EVIOCGBIT(EV_FF, sizeof(feedback)), feedback) >= 0 && has_bit(feedback, FF_RUMBLE) &&
++			(fcntl(fd, F_GETFL) & O_ACCMODE) == O_RDWR;
++		resync();
++		packet = 1;
++		if (std::getenv("RAVEN_TRACE_GAMEPAD")) {
++			char name[128] = "?";
++			ioctl(fd, EVIOCGNAME(sizeof(name)), name);
++			std::fprintf(stderr, "raven: gamepad %s (%s)%s%s\n", path.c_str(), name, consecutive ? ", consecutive buttons" : "",
++				rumble ? ", rumble" : "");
++		}
++		return true;
++	}
++	bool vibrate(uint16_t strong_motor, uint16_t weak_motor)
++	{
++		if (!rumble)
++			return true;
++		if (strong_motor == strong && weak_motor == weak)
++			return true;
++		strong = strong_motor;
++		weak = weak_motor;
++		input_event play{};
++		play.type = EV_FF;
++		if (!strong && !weak) {
++			if (effect >= 0) {
++				play.code = uint16_t(effect);
++				play.value = 0;
++				return ::write(fd, &play, sizeof(play)) == sizeof(play);
++			}
++			return true;
++		}
++		ff_effect made{};
++		made.type = FF_RUMBLE;
++		made.id = int16_t(effect);
++		made.u.rumble.strong_magnitude = strong;
++		made.u.rumble.weak_magnitude = weak;
++		// No length plays the effect until it is replaced or stopped, as XInput's motors run until set again.
++		made.replay.length = 0;
++		if (ioctl(fd, EVIOCSFF, &made) < 0)
++			return false;
++		effect = made.id;
++		play.code = uint16_t(effect);
++		play.value = 1;
++		return ::write(fd, &play, sizeof(play)) == sizeof(play);
++	}
++};
++
++// The controllers in XInput's four slots. A controller keeps its slot while it stays connected; new ones are looked for at most once a
++// second, when a call asks for an empty slot.
++struct Pads {
++	std::mutex lock;
++	std::array<Pad, slots> pads;
++	std::chrono::steady_clock::time_point scanned{};
++
++	void scan()
++	{
++		const auto now = std::chrono::steady_clock::now();
++		if (scanned != std::chrono::steady_clock::time_point{} && now - scanned < std::chrono::seconds(1))
++			return;
++		scanned = now;
++		for (int number = 0; number < 64; ++number) {
++			if (std::none_of(pads.begin(), pads.end(), [](const Pad &pad) { return pad.fd < 0; }))
++				return;
++			const std::string path = "/dev/input/event" + std::to_string(number);
++			struct stat info{};
++			if (::stat(path.c_str(), &info) != 0 || !S_ISCHR(info.st_mode))
++				continue;
++			if (std::any_of(pads.begin(), pads.end(), [&](const Pad &pad) { return pad.fd >= 0 && pad.device == info.st_rdev; }))
++				continue;
++			const auto free = std::find_if(pads.begin(), pads.end(), [](const Pad &pad) { return pad.fd < 0; });
++			free->open_device(path, info);
++		}
++	}
++	Pad *at(uint32_t index)
++	{
++		if (index >= slots)
++			return nullptr;
++		if (pads[index].fd < 0)
++			scan();
++		auto &pad = pads[index];
++		if (pad.fd < 0)
++			return nullptr;
++		if (!pad.update()) {
++			pad.close_device();
++			return nullptr;
++		}
++		return &pad;
++	}
++};
++
++}
++
++// ravenhost.dll's game controllers, on which the guest's xinput1_4.dll stands: the state of the controller in one of XInput's four slots,
++// read from the kernel's event devices, and its rumble motors.
++void register_gamepad_service(ApiRegistry &registry, KernelContext &)
++{
++	static Pads pads;
++
++	// DWORD RavenGamepadState(DWORD index, XINPUT_STATE *state): ERROR_SUCCESS with the state (the Xbox button included, as
++	// XInputGetStateEx reports it), or ERROR_DEVICE_NOT_CONNECTED.
++	registry.add("RavenGamepadState", 2, [](ApiCall &call) {
++		const uint64_t out = call[1];
++		if (call.u32(0) >= slots || !out) {
++			call.ret(87);
++			return;
++		}
++		std::lock_guard guard(pads.lock);
++		Pad *pad = pads.at(call.u32(0));
++		if (!pad) {
++			call.ret(error_not_connected);
++			return;
++		}
++		uint8_t state[16]{};
++		const uint16_t buttons = pad->all_buttons();
++		std::memcpy(state, &pad->packet, 4);
++		std::memcpy(state + 4, &buttons, 2);
++		state[6] = pad->left_trigger;
++		state[7] = pad->right_trigger;
++		std::memcpy(state + 8, pad->thumbs, 8);
++		call.write(out, std::span<const uint8_t>(state, sizeof(state)));
++		call.ret(0);
++	});
++	// DWORD RavenGamepadRumble(DWORD index, WORD left_motor, WORD right_motor): sets the speed of the low-frequency (left) and the
++	// high-frequency (right) motor. ERROR_SUCCESS also for a controller without motors, as XInput answers.
++	registry.add("RavenGamepadRumble", 3, [](ApiCall &call) {
++		if (call.u32(0) >= slots) {
++			call.ret(87);
++			return;
++		}
++		std::lock_guard guard(pads.lock);
++		Pad *pad = pads.at(call.u32(0));
++		if (!pad) {
++			call.ret(error_not_connected);
++			return;
++		}
++		pad->vibrate(uint16_t(call.u32(1)), uint16_t(call.u32(2)));
++		call.ret(0);
++	});
++}
++
++}
+diff --git a/native/nt/kernel_context.h b/native/nt/kernel_context.h
+index 126b738..ed8ab17 100644
+--- a/native/nt/kernel_context.h
++++ b/native/nt/kernel_context.h
+@@ -153,6 +153,7 @@ void register_sandbox_api(ApiRegistry &registry, KernelContext &context);
+ void register_shader_service(ApiRegistry &registry, KernelContext &context);
+ // The sound engine for the guest's audio components: streams whose samples and counters live in a page the guest maps (raven_audio.h).
+ void register_audio_service(ApiRegistry &registry, KernelContext &context);
++void register_gamepad_service(ApiRegistry &registry, KernelContext &context);
+ // An installed font family as GDI enumerates it: the face closest to regular, and the scripts and code pages its OS/2 table claims.
+ struct InstalledFamily {
+ 	std::u16string name;
 diff --git a/native/nt/platform_api.cpp b/native/nt/platform_api.cpp
 index 8b4e22c..afb7c6d 100644
 --- a/native/nt/platform_api.cpp
@@ -12863,7 +13236,7 @@ index 8b4e22c..afb7c6d 100644
  	// takes as many arguments as its arity says, and the name must be whole, or the result is RO_E_METADATA_INVALID_TYPE_FORMAT.
  	registry.add("RoParseTypeName", 3, [&context](ApiCall &call) {
 diff --git a/native/nt/providers.cpp b/native/nt/providers.cpp
-index f551617..646ebd2 100644
+index f551617..5980869 100644
 --- a/native/nt/providers.cpp
 +++ b/native/nt/providers.cpp
 @@ -1173,6 +1173,12 @@ static const std::vector<uint8_t> &win_event_hook_prelude()
@@ -12888,6 +13261,14 @@ index f551617..646ebd2 100644
  		add({"ole32.dll", "combase.dll"}, {"StringFromGUID2"}, guid_text_prelude);
  		add({"kernel32.dll", "kernelbase.dll"}, {"GetLocalTime"}, local_time_prelude);
  		add({"user32.dll"}, {"IsWindowVisible"}, window_visible_prelude);
+@@ -3783,6 +3791,7 @@ NativeResult run_native_process(ModuleSet &modules, PEModule &entry,
+ 	register_sandbox_api(api_registry, kernel);
+ 	register_shader_service(api_registry, kernel);
+ 	register_audio_service(api_registry, kernel);
++	register_gamepad_service(api_registry, kernel);
+ 	register_canvas_service(api_registry, kernel);
+ 	api_registry.set_kernel(true);
+ 	register_sync_api(api_registry, kernel);
 diff --git a/native/nt/registry.cpp b/native/nt/registry.cpp
 index 43cad23..68de609 100644
 --- a/native/nt/registry.cpp
@@ -12947,6 +13328,18 @@ index bcb247a..b862333 100644
  	registry.add("GetActiveProcessorGroupCount", 0, [](ApiCall &call) { call.ret(1); });
  	registry.add("GetMaximumProcessorGroupCount", 0, [](ApiCall &call) { call.ret(1); });
  	// Group 0, or every group (0xffff), holds all the processors; any other group has none.
+diff --git a/native/nt/system_arguments.inc b/native/nt/system_arguments.inc
+index cfa1292..8e23055 100644
+--- a/native/nt/system_arguments.inc
++++ b/native/nt/system_arguments.inc
+@@ -2382,6 +2382,7 @@ static constexpr std::pair<std::string_view, uint8_t> ravenhost_words[]{
+ 	{"RavenAppDiscard",1},{"RavenAppList",2},{"RavenAudioClose",1},{"RavenAudioOpen",6},{"RavenAudioReset",1},{"RavenAudioSetEvent",2},{"RavenAudioStart",1},{"RavenAudioStop",1},{"RavenCanvasBatch",2},{"RavenCanvasBounds",2},{"RavenCanvasChanged",3},{"RavenCanvasCreate",2},{"RavenCanvasDestroy",1},{"RavenCanvasDraw",4},
+ 	{"RavenCanvasPixels",8},{"RavenCanvasSize",2},{"RavenCreateSharedVisual",1},{"RavenFontClose",1},{"RavenFontGlyphs",4},{"RavenFontInfo",2},{"RavenFontMetrics",3},
+ 	{"RavenFontName",4},{"RavenFontOpen",3},{"RavenFontOutline",4},{"RavenFontRender",10},{"RavenFontScan",2},{"RavenFontTable",5},
++	{"RavenGamepadRumble",3},{"RavenGamepadState",2},
+ 	{"RavenGrantPath",2},{"RavenHostApps",2},{"RavenHostOpen",1},{"RavenPathCombine",8},{"RavenPathWiden",7},{"RavenPublishPackage",2},{"RavenSandboxLog",2},
+ 	{"RavenSandboxRead",2},{"RavenSandboxWrite",1},{"RavenShaderRelease",1},{"RavenShaderRequest",2},{"RavenShaderResult",4},{"RavenSnapshotDelete",1},
+ 	{"RavenSnapshotList",2},{"RavenSnapshotRestore",1},{"RavenSnapshotTake",1},{"RavenTrace",1},{"RavenVerifyPackageSignature",5},{"RavenWinRTClassLibrary",3},
 diff --git a/native/nt/system_exports.h b/native/nt/system_exports.h
 index 85938db..324a2bc 100644
 --- a/native/nt/system_exports.h
@@ -12959,6 +13352,18 @@ index 85938db..324a2bc 100644
 +	"winsqlite3.dll", "avrt.dll", "mfplat.dll", "raven-msacm32.dll", "mmdevapi.dll", "resampledmo.dll", "winscard.dll", "raven-web.dll", "raven-appx.dll", "raven-wmi.dll", "raven-ieframe.dll", "raven-webengine.dll", "raven-xaml.dll"};
  
  }
+diff --git a/native/nt/system_exports.inc b/native/nt/system_exports.inc
+index d20a3b0..6b9ab5d 100644
+--- a/native/nt/system_exports.inc
++++ b/native/nt/system_exports.inc
+@@ -2477,6 +2477,7 @@ static constexpr std::string_view ravenhost_exports[]{
+ 	"RavenAppDiscard","RavenAppList","RavenAudioClose","RavenAudioOpen","RavenAudioReset","RavenAudioSetEvent","RavenAudioStart","RavenAudioStop","RavenCanvasBatch","RavenCanvasBounds","RavenCanvasChanged","RavenCanvasCreate","RavenCanvasDestroy","RavenCanvasDraw",
+ 	"RavenCanvasPixels","RavenCanvasSize","RavenCreateSharedVisual","RavenFontClose","RavenFontGlyphs","RavenFontInfo","RavenFontMetrics",
+ 	"RavenFontName","RavenFontOpen","RavenFontOutline","RavenFontRender","RavenFontScan","RavenFontTable",
++	"RavenGamepadRumble","RavenGamepadState",
+ 	"RavenGrantPath","RavenHostApps","RavenHostOpen","RavenPathCombine","RavenPathWiden","RavenPublishPackage","RavenSandboxLog",
+ 	"RavenSandboxRead","RavenSandboxWrite","RavenShaderRelease","RavenShaderRequest","RavenShaderResult","RavenSnapshotDelete",
+ 	"RavenSnapshotList","RavenSnapshotRestore","RavenSnapshotTake","RavenTrace","RavenVerifyPackageSignature","RavenWinRTClassLibrary",
 diff --git a/native/nt/thread_api.cpp b/native/nt/thread_api.cpp
 index 60138d7..901ef6c 100644
 --- a/native/nt/thread_api.cpp
@@ -13172,6 +13577,42 @@ index 60138d7..901ef6c 100644
  	registry.add("CancelTimerQueueTimer", 2, [delete_timer](ApiCall &call) { delete_timer(call, 0); });
  	const auto delete_queue = [&objects, stop_timers](ApiCall &call, uint64_t completion) {
  		const auto queue = objects.object_as<TimerQueue>(call[0]);
+diff --git a/native/nt/x86_process.cpp b/native/nt/x86_process.cpp
+index 1a2d72d..5562d90 100644
+--- a/native/nt/x86_process.cpp
++++ b/native/nt/x86_process.cpp
+@@ -1529,6 +1529,7 @@ NativeResult run_native_process_x86(ModuleSet &modules, PEModule &entry,
+ 	register_sandbox_api(shared_api, kernel);
+ 	register_shader_service(shared_api, kernel);
+ 	register_audio_service(shared_api, kernel);
++	register_gamepad_service(shared_api, kernel);
+ 	// A 32-bit program runs under WOW64 on the 64-bit system Raven presents, its System32 being SysWOW64 until it switches redirection
+ 	// off. The value it keeps for the switch back is 1 when redirection was on.
+ 	shared_api.add("Wow64DisableWow64FsRedirection", 1, [&paths](ApiCall &call) {
+diff --git a/scripts/generate-system-exports.py b/scripts/generate-system-exports.py
+index 896454d..d776dd0 100644
+--- a/scripts/generate-system-exports.py
++++ b/scripts/generate-system-exports.py
+@@ -60,7 +60,8 @@ NAMES_ONLY = {"ravenhost": ["RavenFontClose", "RavenFontGlyphs", "RavenFontInfo"
+                             "RavenCanvasDestroy", "RavenCanvasDraw", "RavenCanvasPixels", "RavenCanvasSize", "RavenPathCombine", "RavenPathWiden",
+                             "RavenShaderRequest", "RavenShaderResult", "RavenShaderRelease",
+                             "RavenGrantPath", "RavenSandboxRead", "RavenSandboxWrite", "RavenSandboxLog", "RavenSnapshotList", "RavenSnapshotTake", "RavenSnapshotRestore", "RavenSnapshotDelete", "RavenHostOpen", "RavenHostApps", "RavenAppList", "RavenAppDiscard",
+-                            "RavenAudioOpen", "RavenAudioSetEvent", "RavenAudioStart", "RavenAudioStop", "RavenAudioReset", "RavenAudioClose"]}
++                            "RavenAudioOpen", "RavenAudioSetEvent", "RavenAudioStart", "RavenAudioStop", "RavenAudioReset", "RavenAudioClose",
++                            "RavenGamepadState", "RavenGamepadRumble"]}
+ # atlthunk.dll, the window procedure thunks of Windows 10, has no import library in mingw-w64; its four functions are listed here.
+ NAMES_ONLY["atlthunk"] = ["AtlThunk_AllocateData", "AtlThunk_DataToCode", "AtlThunk_FreeData", "AtlThunk_InitData"]
+ # combase.dll, Windows' COM and Windows Runtime base, has no import library in mingw-w64: the functions programs and the .NET runtime take from it.
+@@ -98,7 +99,8 @@ NAMES_ONLY_WORDS = {**COMBASE_WORDS, **WINTYPES_WORDS, **SLC_WORDS, **SPPC_WORDS
+                     "RavenCanvasBatch": 2, "RavenCanvasBounds": 2, "RavenCanvasChanged": 3, "RavenCanvasCreate": 2, "RavenCanvasDestroy": 1, "RavenCanvasDraw": 4, "RavenCanvasPixels": 8, "RavenCanvasSize": 2, "RavenPathCombine": 8, "RavenPathWiden": 7,
+                     "RavenShaderRequest": 2, "RavenShaderResult": 4, "RavenShaderRelease": 1,
+                     "RavenGrantPath": 2, "RavenSandboxRead": 2, "RavenSandboxWrite": 1, "RavenSandboxLog": 2, "RavenSnapshotList": 2, "RavenSnapshotTake": 1, "RavenSnapshotRestore": 1, "RavenSnapshotDelete": 1, "RavenHostOpen": 1, "RavenHostApps": 2, "RavenAppList": 2, "RavenAppDiscard": 1,
+-                    "RavenAudioOpen": 6, "RavenAudioSetEvent": 2, "RavenAudioStart": 1, "RavenAudioStop": 1, "RavenAudioReset": 1, "RavenAudioClose": 1}
++                    "RavenAudioOpen": 6, "RavenAudioSetEvent": 2, "RavenAudioStart": 1, "RavenAudioStop": 1, "RavenAudioReset": 1, "RavenAudioClose": 1,
++                    "RavenGamepadState": 2, "RavenGamepadRumble": 3}
+ 
+ 
+ def exports(library):
 diff --git a/scripts/provision-controls.py b/scripts/provision-controls.py
 index a99e187..55d1af8 100644
 --- a/scripts/provision-controls.py

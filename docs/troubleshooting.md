@@ -23,6 +23,14 @@ The line `raven: unhandled exception ... at ...` names the module and offset. Cr
 A DLL is missing. `msvcr110.dll`, `msvcp110.dll`, `vccorlib110.dll` and `xinput1_4.dll` must be next to `A7_W8_XAML.exe`. Run
 `scripts/prepare-game.sh` again on a fresh `game/` folder.
 
+## The controller does nothing
+
+Run the game with `RAVEN_TRACE_GAMEPAD=1 ./scripts/play.sh`: Raven prints a line for each controller it opens. If none shows, check
+that your user can read the controller's device: `ls -l /dev/input/event*` and `cat /proc/bus/input/devices`. Most desktops give the
+logged-in user access to controllers; otherwise add the user to the `input` group. A controller is looked for again every second, so
+one connected while the game runs is found. If the menu cursor moves far too fast, the frame rate limit is off: set one with
+`scripts/set-fps-limit.sh`.
+
 ## A provisioner fails with "No space left on device"
 
 The provisioners unpack large archives into the temporary folder. The scripts use `work/tmp`. When building by hand, set `TMPDIR` to a

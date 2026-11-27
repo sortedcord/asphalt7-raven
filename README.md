@@ -28,6 +28,7 @@ The game is playable: it starts, reaches the menus and runs races with sound.
 | Startup, loading and splash screens | Works |
 | Menus, car selection and sponsors | Works |
 | Racing (keyboard and mouse) | Works |
+| Game controllers | Works, with rumble; tested with an Xbox Wireless Controller over Bluetooth |
 | Sound and music | Works |
 | Saving progress and settings | Works |
 | Full version (no trial limits) | Reported as licensed, not tested in depth |
@@ -44,12 +45,12 @@ Linux with Mesa 26 and a Wayland desktop, with the game fullscreen at 1920x1200:
 
 | Scene | Frame rate |
 |---|---|
-| Racing | 55 to 62 fps |
-| Menus | Over 100 fps |
+| Racing | 55 to 62 fps without a limit, about 57 with a limit of 60 |
+| Menus | About 64 fps with the setup's limit of 67 |
 | Loading screens | Short dips during loading |
 
-The game limits itself to 40 fps on Windows PCs. The setup turns that limit off; `scripts/set-fps-limit.sh` sets it back to 40
-(`original`) or to any other number. Sound played without dropouts. More numbers and how they were measured are in
+The game limits itself to 40 fps on Windows PCs. The setup raises that limit to 67; `scripts/set-fps-limit.sh` sets another number,
+`off` or `original` (40). Sound played without dropouts. More numbers and how they were measured are in
 [docs/performance.md](docs/performance.md).
 
 ## What you need
@@ -86,6 +87,9 @@ If a step fails, [docs/building.md](docs/building.md) has the same steps done by
 
 The game accelerates by itself. Steer with the Left and Right arrow keys, or A and D. The in-game tutorial shows the other keys. Menus
 work with the mouse.
+
+A game controller works too: connect it before or while the game runs. Your user needs read access to the controller's device in
+`/dev/input`, which most desktops give to the logged-in user.
 
 For fullscreen, use your desktop's fullscreen shortcut on the game window.
 

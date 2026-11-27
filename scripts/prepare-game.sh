@@ -57,10 +57,12 @@ for name in msvcr110 msvcp110 vccorlib110; do
 	cp "$WORK_DIR/vcredist/F_CENTRAL_${name}_x64" "$GAME_DIR/$name.dll"
 done
 
-say "Adding the XInput stand-in"
-x86_64-w64-mingw32-gcc -shared -O2 -nostdlib -Wl,--entry,DllMain -o "$GAME_DIR/xinput1_4.dll" "$ROOT/shims/xinput1_4.c" -lkernel32
+say "Adding XInput"
+# Game controllers: XInput 1.4 over the controllers Raven reads from the host (see shims/xinput1_4.c).
+x86_64-w64-mingw32-gcc -pipe -shared -O2 -nostdlib -Wl,--entry,DllMain -o "$GAME_DIR/xinput1_4.dll" \
+	"$ROOT/shims/xinput1_4.c" "$ROOT/shims/xinput1_4.def" -lkernel32
 
-# The game limits itself to 40 fps on Windows PCs; FPS_LIMIT in local.conf chooses otherwise (see scripts/set-fps-limit.sh).
+# The game limits itself to 40 fps on Windows PCs; the setup sets FPS_LIMIT from local.conf, 67 by default (see scripts/set-fps-limit.sh).
 "$ROOT/scripts/set-fps-limit.sh"
 
 say "The game is ready in $GAME_DIR. Start it with scripts/play.sh"
